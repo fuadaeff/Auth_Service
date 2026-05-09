@@ -39,7 +39,7 @@ public class AuthService {
 
         userRepository.save(user);
 
-        String accessToken = jwtService.generateToken(user);
+        String accessToken = jwtService.generateToken(user, user.getRole().name());
         String refreshToken = jwtService.generateRefreshToken(user);
 
         return AuthResponse.builder()
@@ -58,7 +58,7 @@ public class AuthService {
         User user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new AuthException("User not found"));
 
-        String accessToken = jwtService.generateToken(user);
+        String accessToken = jwtService.generateToken(user, user.getRole().name());
         String refreshToken = jwtService.generateRefreshToken(user);
 
         return AuthResponse.builder()
@@ -79,7 +79,7 @@ public class AuthService {
             throw new AuthException("Invalid refresh token");
         }
 
-        String newAccessToken = jwtService.generateToken(user);
+        String newAccessToken = jwtService.generateToken(user, user.getRole().name());
         String newRefreshToken = jwtService.generateRefreshToken(user);
 
         return AuthResponse.builder()
